@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitLife - Your Fitness Companion</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --dark: #2C3E50;
+            --light: #ECF0F1;
+            --success: #2ECC71;
+            --warning: #F39C12;
+            --text: #333;
+            --shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: var(--text);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: white;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav {
+            display: flex;
+            gap: 30px;
+            align-items: center;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            padding: 8px 15px;
+            cursor: pointer;
+            font-size: 16px;
+            color: var(--text);
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        nav button.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        nav button:hover {
+            background: var(--light);
+        }
+
+        /* Main Content */
+        .content {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-top: 30px;
+            box-shadow: var(--shadow);
+            min-height: 600px;
+        }
+
+        .page {
+            display: none;
+        }
+
+        .page.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Home Page */
+        .hero {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary), #ff8787);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-card:nth-child(2) {
+            background: linear-gradient(135deg, var(--secondary), #45b7aa);
+        }
+
+        .stat-card:nth-child(3) {
+            background: linear-gradient(135deg, var(--success), #27ae60);
+        }
+
+        .stat-card h3 {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 10px;
+        }
+
+        .stat-card .number {
+            font-size: 36px;
+            font-weight: bold;
+        }
+
+        /* Forms & Inputs */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--light);
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* Buttons */
+        button.btn {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, var(--primary), #ff8787);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        button.btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        button.btn.secondary {
+            background: linear-gradient(135deg, var(--secondary), #45b7aa);
+        }
+
+        /* Workout Tracker */
+        .workout-item {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .workout-item h4 {
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        .workout-item p {
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        .delete-btn {
+            background: #e74c3c;
+            padding: 8px 15px;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .delete-btn:hover {
+            background: #c0392b;
+        }
+
+        /* Meal Planner */
+        .meal-item {
+            background: linear-gradient(135deg, #fff5e1, #ffe8cc);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--warning);
+        }
+
+        .meal-item h4 {
+            color: var(--dark);
+            margin-bottom: 8px;
+        }
+
+        /* Progress Tracker */
+        .progress-chart {
+            margin: 30px 0;
+            padding: 20px;
+            background: var(--light);
+            border-radius: 10px;
+        }
+
+        .progress-bar {
+            background: #ddd;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            height: 100%;
+            transition: width 0.3s;
+        }
+
+        /* BMI Calculator */
+        .bmi-result {
+            text-align: center;
+            padding: 40px;
+            margin-top: 30px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .bmi-result.show {
+            display: block;
+        }
+
+        .bmi-result .bmi-number {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
+
+        .bmi-result.underweight {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+        }
+
+        .bmi-result.normal {
+            background: linear-gradient(135deg, var(--success), #27ae60);
+            color: white;
+        }
+
+        .bmi-result.overweight {
+            background: linear-gradient(135deg, var(--warning), #e67e22);
+            color: white;
+        }
+
+        .bmi-result.obese {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+        }
+
+        /* Profile */
+        .profile-header {
+            display: grid;
+            grid-template-columns: 150px 1fr;
+            gap: 30px;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 30px;
+            border-bottom: 2px solid var(--light);
+        }
+
+        .profile-avatar {
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: white;
+        }
+
+        .profile-info h2 {
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .profile-info p {
+            color: #666;
+            margin-bottom: 5px;
+        }
+
+        /* About Page */
+        .about-section {
+            margin-bottom: 40px;
+        }
+
+        .about-section h2 {
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .about-section p {
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        .feature-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .feature-item {
+            background: var(--light);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .feature-item strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-header {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            nav {
+                gap: 10px;
+                flex-wrap: wrap;
+            }
+
+            nav button {
+                padding: 6px 12px;
+                font-size: 14px;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+        }
+
+        .list-group {
+            list-style: none;
+        }
+
+        .list-group li {
+            padding: 12px;
+            background: var(--light);
+            margin-bottom: 10px;
+            border-radius: 5px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">💪 FitLife</div>
+            <nav>
+                <button class="nav-btn active" data-page="home">Home</button>
+                <button class="nav-btn" data-page="workouts">Workouts</button>
+                <button class="nav-btn" data-page="meals">Meals</button>
+                <button class="nav-btn" data-page="progress">Progress</button>
+                <button class="nav-btn" data-page="bmi">BMI Calculator</button>
+                <button class="nav-btn" data-page="profile">Profile</button>
+                <button class="nav-btn" data-page="about">About</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="content">
+            <!-- HOME PAGE -->
+            <div id="home" class="page active">
+                <div class="hero">
+                    <h1>Welcome to FitLife</h1>
+                    <p>Your personal fitness companion for a healthier lifestyle</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Workouts</h3>
+                        <div class="number" id="total-workouts">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Total Calories Burned</h3>
+                        <div class="number" id="total-calories">0</div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Meals Tracked</h3>
+                        <div class="number" id="total-meals">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WORKOUTS PAGE -->
+            <div id="workouts" class="page">
+                <h2>Workout Tracker</h2>
+                <div style="margin: 30px 0;">
+                    <div class="form-group">
+                        <label>Exercise Name</label>
+                        <input type="text" id="exercise-name" placeholder="e.g., Push-ups, Running, Swimming">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Duration (minutes)</label>
+                            <input type="number" id="duration" placeholder="30" min="1">
+                        </div>
+                        <div class="form-group">
+                            <label>Calories Burned</label>
+                            <input type="number" id="calories" placeholder="250" min="1">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Intensity</label>
+                            <select id="intensity">
+                                <option value="Low">Low</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="High">High</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" id="workout-date">
+                        </div>
+                    </div>
+                    <button class="btn" onclick="addWorkout()">Add Workout</button>
+                </div>
+                <div id="workouts-list"></div>
+            </div>
+
+            <!-- MEALS PAGE -->
+            <div id="meals" class="page">
+                <h2>Meal Planner</h2>
+                <div style="margin: 30px 0;">
+                    <div class="form-group">
+                        <label>Meal Name</label>
+                        <input type="text" id="meal-name" placeholder="e.g., Grilled Chicken Salad">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Meal Type</label>
+                            <select id="meal-type">
+                                <option value="Breakfast">Breakfast</option>
+                                <option value="Lunch">Lunch</option>
+                                <option value="Dinner">Dinner</option>
+                                <option value="Snack">Snack</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Calories</label>
+                            <input type="number" id="meal-calories" placeholder="500" min="1">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Ingredients</label>
+                        <textarea id="meal-ingredients" placeholder="List ingredients separated by commas" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" id="meal-date">
+                    </div>
+                    <button class="btn secondary" onclick="addMeal()">Add Meal</button>
+                </div>
+                <div id="meals-list"></div>
+            </div>
+
+            <!-- PROGRESS PAGE -->
+            <div id="progress" class="page">
+                <h2>Progress Tracker</h2>
+                <div style="margin: 30px 0;">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Weight (kg)</label>
+                            <input type="number" id="weight" placeholder="75" step="0.1">
+                        </div>
+                        <div class="form-group">
+                            <label>Date</label>
+                            <input type="date" id="progress-date">
+                        </div>
+                    </div>
+                    <button class="btn" onclick="addProgress()">Record Weight</button>
+                </div>
+
+                <div class="progress-chart">
+                    <h3>Your Progress</h3>
+                    <div style="margin-top: 20px;">
+                        <label>Overall Progress</label>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progress-fill" style="width: 35%"></div>
+                        </div>
+                        <p style="margin-top: 10px; color: #666;">Keep pushing! You're doing great! 💪</p>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 30px;">Weight History</h3>
+                <div id="progress-list"></div>
+            </div>
+
+            <!-- BMI CALCULATOR PAGE -->
+            <div id="bmi" class="page">
+                <h2>BMI Calculator</h2>
+                <div style="max-width: 500px; margin: 30px auto;">
+                    <div class="form-group">
+                        <label>Height (cm)</label>
+                        <input type="number" id="height" placeholder="175" min="1">
+                    </div>
+                    <div class="form-group">
+                        <label>Weight (kg)</label>
+                        <input type="number" id="bmi-weight" placeholder="75" step="0.1" min="1">
+                    </div>
+                    <button class="btn" onclick="calculateBMI()" style="width: 100%;">Calculate BMI</button>
+                </div>
+
+                <div id="bmi-result" class="bmi-result">
+                    <div class="bmi-number" id="bmi-number">0</div>
+                    <div id="bmi-category" style="font-size: 24px; font-weight: bold;">Category</div>
+                    <div style="margin-top: 20px; font-size: 16px;" id="bmi-advice"></div>
+                </div>
+
+                <div style="margin-top: 40px; padding: 20px; background: var(--light); border-radius: 10px;">
+                    <h4>BMI Categories:</h4>
+                    <ul class="list-group">
+                        <li><strong>Underweight:</strong> BMI less than 18.5</li>
+                        <li><strong>Normal Weight:</strong> BMI 18.5 - 24.9</li>
+                        <li><strong>Overweight:</strong> BMI 25 - 29.9</li>
+                        <li><strong>Obese:</strong> BMI 30 or greater</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- PROFILE PAGE -->
+            <div id="profile" class="page">
+                <h2>My Profile</h2>
+                <div class="profile-header">
+                    <div class="profile-avatar">👤</div>
+                    <div class="profile-info">
+                        <h2 id="profile-name">Fitness Enthusiast</h2>
+                        <p><strong>Join Date:</strong> <span id="join-date">Today</span></p>
+                        <p><strong>Current Goal:</strong> <span id="goal">Build muscle & improve stamina</span></p>
+                    </div>
+                </div>
+
+                <div style="margin: 30px 0;">
+                    <h3>Edit Profile</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="user-name" placeholder="Your Name">
+                        </div>
+                        <div class="form-group">
+                            <label>Fitness Goal</label>
+                            <select id="user-goal">
+                                <option value="Lose Weight">Lose Weight</option>
+                                <option value="Build Muscle">Build Muscle</option>
+                                <option value="Improve Stamina">Improve Stamina</option>
+                                <option value="General Fitness">General Fitness</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn" onclick="updateProfile()">Save Profile</button>
+                </div>
+
+                <div style="margin-top: 40px; padding: 20px; background: var(--light); border-radius: 10px;">
+                    <h3>Quick Stats</h3>
+                    <ul class="list-group">
+                        <li>Total Workouts: <strong id="stat-workouts">0</strong></li>
+                        <li>Total Calories Burned: <strong id="stat-calories">0</strong></li>
+                        <li>Meals Logged: <strong id="stat-meals">0</strong></li>
+                        <li>Weight Entries: <strong id="stat-weights">0</strong></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- ABOUT PAGE -->
+            <div id="about" class="page">
+                <h2>About FitLife</h2>
+                <div class="about-section">
+                    <h2>Welcome to Your Fitness Journey</h2>
+                    <p>FitLife is your comprehensive fitness companion designed to help you achieve your health and wellness goals. Whether you're looking to lose weight, build muscle, or simply improve your overall fitness, we've got you covered.</p>
+                </div>
+
+                <div class="about-section">
+                    <h2>Our Features</h2>
+                    <div class="feature-list">
+                        <div class="feature-item">
+                            <strong>💪 Workout Tracking</strong>
+                            <p>Log your exercises and track calories burned</p>
+                        </div>
+                        <div class="feature-item">
+                            <strong>🍽️ Meal Planning</strong>
+                            <p>Plan your meals and monitor nutrition</p>
+                        </div>
+                        <div class="feature-item">
+                            <strong>📊 Progress Monitoring</strong>
+                            <p>Track your weight and fitness progress</p>
+                        </div>
+                        <div class="feature-item">
+                            <strong>📐 BMI Calculator</strong>
+                            <p>Calculate and monitor your BMI</p>
+                        </div>
+                        <div class="feature-item">
+                            <strong>👤 Personal Profile</strong>
+                            <p>Customize your fitness goals</p>
+                        </div>
+                        <div class="feature-item">
+                            <strong>💾 Local Storage</strong>
+                            <p>All data saved securely in your browser</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="about-section">
+                    <h2>How to Get Started</h2>
+                    <ol style="line-height: 2; color: #666; margin-left: 20px;">
+                        <li>Create or update your profile in the Profile section</li>
+                        <li>Start logging your workouts in the Workouts section</li>
+                        <li>Plan your meals in the Meal Planner</li>
+                        <li>Track your weight in the Progress section</li>
+                        <li>Use the BMI Calculator to monitor your health metrics</li>
+                        <li>Stay consistent and achieve your fitness goals!</li>
+                    </ol>
+                </div>
+
+                <div class="about-section">
+                    <h2>Tips for Success</h2>
+                    <ul class="list-group">
+                        <li>🎯 Set realistic and measurable goals</li>
+                        <li>📅 Log your activities consistently</li>
+                        <li>🥗 Track your meals for better nutritional awareness</li>
+                        <li>📈 Review your progress regularly</li>
+                        <li>💧 Stay hydrated and maintain a healthy diet</li>
+                        <li>😴 Get adequate sleep for recovery</li>
+                    </ul>
+                </div>
+
+                <div class="about-section" style="border-top: 2px solid var(--light); padding-top: 20px;">
+                    <p style="text-align: center; color: #999; margin-top: 20px;">FitLife © 2024 | Your Fitness Journey Starts Here | Made with ❤️ for your health</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Set today's date as default
+        document.getElementById('workout-date').valueAsDate = new Date();
+        document.getElementById('meal-date').valueAsDate = new Date();
+        document.getElementById('progress-date').valueAsDate = new Date();
+
+        // Navigation
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const pageId = btn.dataset.page;
+                showPage(pageId);
+                
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+            });
+        });
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+            updateDashboard();
+        }
+
+        // Local Storage Functions
+        function getWorkouts() {
+            return JSON.parse(localStorage.getItem('workouts')) || [];
+        }
+
+        function saveWorkouts(workouts) {
+            localStorage.setItem('workouts', JSON.stringify(workouts));
+            updateDashboard();
+        }
+
+        function getMeals() {
+            return JSON.parse(localStorage.getItem('meals')) || [];
+        }
+
+        function saveMeals(meals) {
+            localStorage.setItem('meals', JSON.stringify(meals));
+            updateDashboard();
+        }
+
+        function getProgress() {
+            return JSON.parse(localStorage.getItem('progress')) || [];
+        }
+
+        function saveProgress(progress) {
+            localStorage.setItem('progress', JSON.stringify(progress));
+            updateDashboard();
+        }
+
+        function getProfile() {
+            return JSON.parse(localStorage.getItem('profile')) || {
+                name: 'Fitness Enthusiast',
+                goal: 'Build muscle & improve stamina',
+                joinDate: new Date().toLocaleDateString()
+            };
+        }
+
+        function saveProfile(profile) {
+            localStorage.setItem('profile', JSON.stringify(profile));
+        }
+
+        // Workout Functions
+        function addWorkout() {
+            const name = document.getElementById('exercise-name').value;
+            const duration = document.getElementById('duration').value;
+            const calories = document.getElementById('calories').value;
+            const intensity = document.getElementById('intensity').value;
+            const date = document.getElementById('workout-date').value;
+
+            if (!name || !duration || !calories || !date) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            const workout = { 
+                id: Date.now(),
+                name, 
+                duration, 
+                calories, 
+                intensity, 
+                date 
+            };
+
+            const workouts = getWorkouts();
+            workouts.push(workout);
+            saveWorkouts(workouts);
+
+            document.getElementById('exercise-name').value = '';
+            document.getElementById('duration').value = '';
+            document.getElementById('calories').value = '';
+            document.getElementById('intensity').value = 'Medium';
+            document.getElementById('workout-date').valueAsDate = new Date();
+
+            displayWorkouts();
+        }
+
+        function displayWorkouts() {
+            const workouts = getWorkouts();
+            const container = document.getElementById('workouts-list');
+
+            if (workouts.length === 0) {
+                container.innerHTML = '<div class="empty-state">No workouts logged yet. Add your first workout! 🏋️</div>';
+                return;
+            }
+
+            container.innerHTML = workouts.map(w => `
+                <div class="workout-item">
+                    <h4>${w.name}</h4>
+                    <p>📅 Date: ${new Date(w.date).toLocaleDateString()}</p>
+                    <p>⏱️ Duration: ${w.duration} minutes</p>
+                    <p>🔥 Calories Burned: ${w.calories}</p>
+                    <p>💪 Intensity: ${w.intensity}</p>
+                    <button class="delete-btn" onclick="deleteWorkout(${w.id})">Delete</button>
+                </div>
+            `).join('');
+        }
+
+        function deleteWorkout(id) {
+            let workouts = getWorkouts();
+            workouts = workouts.filter(w => w.id !== id);
+            saveWorkouts(workouts);
+            displayWorkouts();
+        }
+
+        // Meal Functions
+        function addMeal() {
+            const name = document.getElementById('meal-name').value;
+            const type = document.getElementById('meal-type').value;
+            const calories = document.getElementById('meal-calories').value;
+            const ingredients = document.getElementById('meal-ingredients').value;
+            const date = document.getElementById('meal-date').value;
+
+            if (!name || !calories || !date) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            const meal = { 
+                id: Date.now(),
+                name, 
+                type, 
+                calories, 
+                ingredients, 
+                date 
+            };
+
+            const meals = getMeals();
+            meals.push(meal);
+            saveMeals(meals);
+
+            document.getElementById('meal-name').value = '';
+            document.getElementById('meal-calories').value = '';
+            document.getElementById('meal-ingredients').value = '';
+            document.getElementById('meal-date').valueAsDate = new Date();
+
+            displayMeals();
+        }
+
+        function displayMeals() {
+            const meals = getMeals();
+            const container = document.getElementById('meals-list');
+
+            if (meals.length === 0) {
+                container.innerHTML = '<div class="empty-state">No meals logged yet. Start planning! 🍎</div>';
+                return;
+            }
+
+            container.innerHTML = meals.map(m => `
+                <div class="meal-item">
+                    <h4>${m.name}</h4>
+                    <p>🍽️ Type: ${m.type}</p>
+                    <p>📅 Date: ${new Date(m.date).toLocaleDateString()}</p>
+                    <p>🔥 Calories: ${m.calories}</p>
+                    <p>📝 Ingredients: ${m.ingredients || 'Not specified'}</p>
+                    <button class="delete-btn" onclick="deleteMeal(${m.id})">Delete</button>
+                </div>
+            `).join('');
+        }
+
+        function deleteMeal(id) {
+            let meals = getMeals();
+            meals = meals.filter(m => m.id !== id);
+            saveMeals(meals);
+            displayMeals();
+        }
+
+        // Progress Functions
+        function addProgress() {
+            const weight = document.getElementById('weight').value;
+            const date = document.getElementById('progress-date').value;
+
+            if (!weight || !date) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            const progress = { 
+                id: Date.now(),
+                weight, 
+                date 
+            };
+
+            const progresses = getProgress();
+            progresses.push(progress);
+            saveProgress(progresses);
+
+            document.getElementById('weight').value = '';
+            document.getElementById('progress-date').valueAsDate = new Date();
+
+            displayProgress();
+        }
+
+        function displayProgress() {
+            const progresses = getProgress();
+            const container = document.getElementById('progress-list');
+
+            if (progresses.length === 0) {
+                container.innerHTML = '<div class="empty-state">No weight entries yet. Start tracking! 📈</div>';
+                return;
+            }
+
+            container.innerHTML = progresses.map(p => `
+                <div class="workout-item">
+                    <p>⚖️ Weight: ${p.weight} kg</p>
+                    <p>📅 Date: ${new Date(p.date).toLocaleDateString()}</p>
+                    <button class="delete-btn" onclick="deleteProgress(${p.id})">Delete</button>
+                </div>
+            `).join('');
+        }
+
+        function deleteProgress(id) {
+            let progresses = getProgress();
+            progresses = progresses.filter(p => p.id !== id);
+            saveProgress(progresses);
+            displayProgress();
+        }
+
+        // BMI Calculator
+        function calculateBMI() {
+            const height = document.getElementById('height').value;
+            const weight = document.getElementById('bmi-weight').value;
+
+            if (!height || !weight) {
+                alert('Please enter height and weight');
+                return;
+            }
+
+            const heightM = height / 100;
+            const bmi = (weight / (heightM * heightM)).toFixed(1);
+            const result = document.getElementById('bmi-result');
+            const bmiNumber = document.getElementById('bmi-number');
+            const category = document.getElementById('bmi-category');
+            const advice = document.getElementById('bmi-advice');
+
+            bmiNumber.textContent = bmi;
+            result.classList.remove('underweight', 'normal', 'overweight', 'obese');
+
+            let categoryText, adviceText;
+
+            if (bmi < 18.5) {
+                categoryText = 'Underweight';
+                adviceText = 'Consider eating more nutritious foods and consulting a healthcare provider.';
+                result.classList.add('underweight');
+            } else if (bmi < 25) {
+                categoryText = 'Normal Weight';
+                adviceText = 'Great! Keep maintaining your healthy lifestyle! 🎉';
+                result.classList.add('normal');
+            } else if (bmi < 30) {
+                categoryText = 'Overweight';
+                adviceText = 'Consider increasing physical activity and having a balanced diet.';
+                result.classList.add('overweight');
+            } else {
+                categoryText = 'Obese';
+                adviceText = 'Consult a healthcare provider and start a fitness program.';
+                result.classList.add('obese');
+            }
+
+            category.textContent = categoryText;
+            advice.textContent = adviceText;
+            result.classList.add('show');
+        }
+
+        // Profile Functions
+        function updateProfile() {
+            const name = document.getElementById('user-name').value || 'Fitness Enthusiast';
+            const goal = document.getElementById('user-goal').value;
+
+            const profile = {
+                name,
+                goal,
+                joinDate: getProfile().joinDate || new Date().toLocaleDateString()
+            };
+
+            saveProfile(profile);
+            loadProfile();
+            alert('Profile updated successfully!');
+        }
+
+        function loadProfile() {
+            const profile = getProfile();
+            document.getElementById('profile-name').textContent = profile.name;
+            document.getElementById('goal').textContent = profile.goal;
+            document.getElementById('join-date').textContent = profile.joinDate;
+            document.getElementById('user-name').value = profile.name;
+            document.getElementById('user-goal').value = profile.goal;
+        }
+
+        // Dashboard Update
+        function updateDashboard() {
+            const workouts = getWorkouts();
+            const meals = getMeals();
+            const progress = getProgress();
+
+            const totalCalories = workouts.reduce((sum, w) => sum + parseInt(w.calories), 0);
+
+            document.getElementById('total-workouts').textContent = workouts.length;
+            document.getElementById('total-calories').textContent = totalCalories;
+            document.getElementById('total-meals').textContent = meals.length;
+
+            document.getElementById('stat-workouts').textContent = workouts.length;
+            document.getElementById('stat-calories').textContent = totalCalories;
+            document.getElementById('stat-meals').textContent = meals.length;
+            document.getElementById('stat-weights').textContent = progress.length;
+
+            displayWorkouts();
+            displayMeals();
+            displayProgress();
+        }
+
+        // Initialize
+        window.addEventListener('load', () => {
+            loadProfile();
+            updateDashboard();
+        });
+    </script>
+</body>
+</html>
